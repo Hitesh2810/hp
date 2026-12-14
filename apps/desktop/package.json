@@ -1,0 +1,23 @@
+{
+  "name": "hp-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "main": "main.js",
+  "scripts": {
+    "postinstall": "node install-electron.js",
+    "prestart": "node install-electron.js",
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "@electron/get": "^2.0.0",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.hp.companion",
+    "productName": "HP",
+    "win": { "target": ["nsis"], "icon": "assets/icon.ico" },
+    "files": ["main.js", "preload.js", "assets/**/*"]
+  }
+}

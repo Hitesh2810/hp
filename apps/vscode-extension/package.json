@@ -1,0 +1,16 @@
+{
+  "name": "hp-vscode",
+  "displayName": "HP Assistant",
+  "description": "Secure workspace companion for HP",
+  "version": "0.1.0",
+  "publisher": "hp",
+  "engines": { "vscode": "^1.95.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "hp.connect", "title": "HP: Connect Workspace" },
+      { "command": "hp.reviewChanges", "title": "HP: Review Proposed Changes" }
+    ]
+  }
+}
