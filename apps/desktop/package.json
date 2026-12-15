@@ -18,6 +18,13 @@
     "appId": "com.hp.companion",
     "productName": "HP",
     "win": { "target": ["nsis"], "icon": "assets/icon.ico" },
-    "files": ["main.js", "preload.js", "assets/**/*"]
+    "files": ["main.js", "preload.js", "backend-process.js", "assets/**/*"],
+    "extraResources": [
+      {
+        "from": "../../backend",
+        "to": "backend",
+        "filter": ["app/**", "requirements.txt"]
+      }
+    ]
   }
 }
