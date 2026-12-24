@@ -53,7 +53,11 @@ Install `asyncpg` and run migrations before production use.
 
 ## Google setup
 
-Create a Google Cloud OAuth desktop/web client and enable Gmail and Google Calendar APIs. Add the client ID and secret plus an HTTPS production redirect. A connection is only reported as connected after Google's OAuth token and account API response are verified.
+Create a Google Cloud **Web application** OAuth client and enable the Google Calendar API and Gmail API. For local development, add `http://127.0.0.1:8000/api/v1/oauth/google/callback` as an authorized redirect URI and add your Google account as a test user if the consent screen is in testing mode. Configure `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, and `GOOGLE_REDIRECT_URI` in the root `.env`. Generate unique secrets for `HP_JWT_SECRET` and `HP_TOKEN_ENCRYPTION_KEY` (for the latter, run `py -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"` from `backend`). Restart the API after changing `.env`; Google tokens are encrypted at rest and remain server-side.
+
+Google Calendar uses the `calendar.events` scope to read and create events on the primary calendar. Gmail requests `gmail.readonly` to show the five newest inbox messages without changing them, and `gmail.send` to send one plain-text email. Connect each service from Apps and grant the requested Google permissions. HP can read the inbox on request and prepare a Meet or email from chat/voice, ask for missing details, and show a review; it only creates/sends after you explicitly confirm. Meet requests default to 30 minutes, and emails go to one recipient with no attachments. Revoking Google authorization for either service can disconnect the other; use Apps to reconnect afterward if needed.
+
+The Calendar and Gmail integrations are local-device-only until HP has authenticated user sessions. Keep the API bound to loopback; do not expose it publicly. For deployment, use an HTTPS callback URI and implement user authentication before making Google integration endpoints remotely accessible.
 
 ## WhatsApp Business setup
 

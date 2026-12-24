@@ -4,10 +4,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agent import AgentController
 from app.database import get_db
-from app.models import Memory, User
+from app.integrations.gmail import GmailProvider, router as gmail_router
+from app.integrations.google_calendar import GoogleCalendarProvider, router as google_calendar_router
+from app.models import GmailCredential, GoogleCalendarCredential, Memory, User
 from app.schemas import ChatRequest, ChatResponse, MemoryCreate, MemoryOut
 
 router = APIRouter()
+router.include_router(google_calendar_router)
+router.include_router(gmail_router)
 agent = AgentController()
 
 
@@ -34,10 +38,26 @@ async def dashboard():
 
 
 @router.get("/integrations")
-async def integrations():
+async def integrations(db: AsyncSession = Depends(get_db)):
+    gmail_connected = (await db.execute(select(GmailCredential.id).limit(1))).scalar_one_or_none() is not None
+    calendar_connected = (
+        await db.execute(select(GoogleCalendarCredential.id).limit(1))
+    ).scalar_one_or_none() is not None
+    gmail_status = await GmailProvider().status()
+    calendar_status = await GoogleCalendarProvider().status()
     return [
-        {"provider": "gmail", "status": "not_configured", "permission": "none", "last_synced": None},
-        {"provider": "google_calendar", "status": "not_configured", "permission": "none", "last_synced": None},
+        {
+            "provider": "gmail",
+            "status": "connected" if gmail_connected else gmail_status.status,
+            "permission": "configured" if gmail_connected else "none",
+            "last_synced": None,
+        },
+        {
+            "provider": "google_calendar",
+            "status": "connected" if calendar_connected else calendar_status.status,
+            "permission": "configured" if calendar_connected else "none",
+            "last_synced": None,
+        },
         {"provider": "whatsapp_personal", "status": "not_available", "permission": "none", "last_synced": None},
         {"provider": "whatsapp_business", "status": "not_configured", "permission": "none", "last_synced": None},
         {"provider": "vscode", "status": "not_paired", "permission": "none", "last_synced": None},

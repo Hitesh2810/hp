@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+creditiantials.txt
 node_modules/
 .next/
 dist/
