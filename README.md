@@ -1,380 +1,507 @@
 # ⚡ HP — Human Productivity
 
-\<h1 align="center">HP\</h1>
+<div align="center">
 
-\<h3 align="center">Your Personal AI-Powered Productivity Ecosystem\</h3>
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=00D9FF&center=true&vCenter=true&width=800&lines=Welcome+to+HP.;Think+Smarter.+Work+Faster.;Your+Personal+Productivity+Ecosystem.;Intelligence+Meets+Productivity." alt="Animated HP Introduction" />
 
-\<p align="center">
-&#x20; \<img src="[https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&pause=1000&color=00D9FF&center=true&vCenter=true&width=700&lines=Think+Smarter.+Work+Faster.;One+Workspace.+Infinite+Possibilities.;Your+Productivity%2C+Reimagined.;Powered+by+Artificial+Intelligence](https://readme-typing-svg.demolab.com?font=Fira+Code\&weight=600\&size=22\&pause=1000\&color=00D9FF\&center=true\&vCenter=true\&width=700\&lines=Think+Smarter.+Work+Faster.;One+Workspace.+Infinite+Possibilities.;Your+Productivity%2C+Reimagined.;Powered+by+Artificial+Intelligence)." alt="Typing SVG" />
-\</p>
+### Your Personal AI-Powered Productivity Ecosystem
 
-\<p align="center">
-&#x20; \<b>A unified intelligent workspace designed to simplify workflows, connect services, and transform everyday productivity.\</b>
-\</p>
+**One Platform. One Experience. Limitless Possibilities.**
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/AI-Powered-00D9FF?style=for-the-badge&logo=openai&logoColor=white](https://img.shields.io/badge/AI-Powered-00D9FF?style=for-the-badge\&logo=openai\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Platform-Web%20Application-7B61FF?style=for-the-badge&logo=googlechrome&logoColor=white](https://img.shields.io/badge/Platform-Web%20Application-7B61FF?style=for-the-badge\&logo=googlechrome\&logoColor=white)" />
-&#x20; \<img src="[https://img.shields.io/badge/Status-Development-00C853?style=for-the-badge](https://img.shields.io/badge/Status-Development-00C853?style=for-the-badge)" />
-&#x20; \<img src="[https://img.shields.io/badge/License-MIT-blue?style=for-the-badge](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)" />
-\</p>
+<p>
+  <img src="https://img.shields.io/badge/AI-POWERED-00D9FF?style=for-the-badge&logo=openai&logoColor=white" />
+  <img src="https://img.shields.io/badge/PLATFORM-WEB-7B61FF?style=for-the-badge&logo=googlechrome&logoColor=white" />
+  <img src="https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-00C853?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/BUILT%20WITH-PASSION-FF4B91?style=for-the-badge&logo=heart&logoColor=white" />
+</p>
 
----
+<p>
+  <a href="https://github.com/Hitesh2810/hp">Repository</a> •
+  <a href="#-features">Features</a> •
+  <a href="#-architecture">Architecture</a> •
+  <a href="#-installation">Installation</a> •
+  <a href="#-developer">Developer</a>
+</p>
 
-## 🌌 Experience the Future of Productivity
-
-\<p align="center">   \<img src="[https://github.com/user-attachments/assets/REPLACE_WITH_YOUR_BANNER](https://github.com/user-attachments/assets/REPLACE_WITH_YOUR_BANNER)" width="100%" alt="HP Project Banner"/> \</p>
-
-**HP (Human Productivity)** is an intelligent productivity platform built to bring essential workflows and AI-powered capabilities together in one unified environment.
-
-Instead of switching between multiple applications, HP aims to provide a centralized experience for managing information, connecting services, and improving everyday efficiency.
-
-> **Our vision:** Make technology work around people, not the other way around.
+</div>
 
 ---
 
-## ✨ Core Capabilities
+## 🌌 01. About HP
 
-| Capability                 | Description                                                                    |
-| -------------------------- | ------------------------------------------------------------------------------ |
-| 🤖 AI Integration          | Integrate AI-powered capabilities into productivity workflows.                 |
-| 🔐 Secure Authentication   | Token-based authentication and protected application access.                   |
-| 📧 Google Integration      | OAuth-based Google account integration.                                        |
-| 💬 WhatsApp Integration    | Backend configuration for WhatsApp Business Cloud API.                         |
-| ⚡ REST API                 | Structured API endpoints for application communication.                        |
-| 🗄️ Database               | Persistent data management using SQLAlchemy-compatible database configuration. |
-| 🔄 Real-Time Communication | WebSocket endpoint configuration for real-time application communication.      |
-| 🧩 Modular Architecture    | Organized backend and web application structure.                               |
+**HP (Human Productivity)** is a modern productivity platform designed to bring intelligent workflows, AI capabilities, and connected services into one unified digital environment.
+
+The goal is simple: reduce complexity, eliminate unnecessary application switching, and create a smarter way to manage everyday digital activities.
+
+HP is being developed as a centralized ecosystem combining web technologies, backend services, authentication, and external integrations.
+
+### 💫 Our Vision
+
+> Technology should simplify human life, amplify creativity, and make productivity effortless.
+
+We envision a future where intelligent technology works alongside people to help them achieve more with less effort.
 
 ---
 
-## 🧠 System Architecture
+## ✨ 02. Features & Capabilities
 
-\<p align="center">
-&#x20; \<img src="[https://mermaid.ink/img/pako\:eNqFkk1PwzAMhv9KlBNQWjZq2i6JQxw4cOAGmA4cOHCn0rYkTQq1aZP9d0x7QKqQk5O_3-f7z0l6pYq0W4FQKqQpQ](https://mermaid.ink/img/pako\:eNqFkk1PwzAMhv9KlBNQWjZq2i6JQxw4cOAGmA4cOHCn0rYkTQq1aZP9d0x7QKqQk5O_3-f7z0l6pYq0W4FQKqQpQ)" width="90%" alt="Architecture placeholder"/>
-\</p>
+| Feature | Description |
+|---|---|
+| 🤖 AI Integration | Foundation for AI-powered productivity capabilities. |
+| 🔐 Authentication | JWT-based authentication configuration. |
+| 🌐 Google OAuth | Google account authorization integration. |
+| 💬 WhatsApp Integration | WhatsApp Business Cloud API configuration. |
+| ⚡ REST API | Backend communication through structured API endpoints. |
+| 🔄 WebSocket | Real-time communication infrastructure. |
+| 🗄️ Database | SQLAlchemy-compatible database configuration. |
+| 🧩 Modular Design | Organized application architecture. |
+| ⚙️ Environment Configuration | Centralized configuration through environment variables. |
+
+---
+
+## 🧠 03. Architecture
+
+HP follows a modular application architecture designed to connect frontend interfaces with backend services and external integrations.
 
 ```mermaid
-flowchart TD
-    A["👤 User"] --> B["🌐 HP Web Application"]
-    B --> C["⚡ Backend REST API"]
-    C --> D["🔐 Authentication"]
-    C --> E["🤖 AI Services"]
-    C --> F["🗄️ Database"]
-    C --> G["🔗 Google OAuth"]
-    C --> H["💬 WhatsApp API"]
-    C --> I["🔄 WebSocket"]
-    I --> B
+flowchart TB
+    U(["👤 USER"])
+
+    subgraph FRONTEND["🌐 PRESENTATION LAYER"]
+        WEB["HP Web Application"]
+        UI["User Interface"]
+    end
+
+    subgraph BACKEND["⚡ APPLICATION LAYER"]
+        API["REST API"]
+        AUTH["Authentication"]
+        SERVICES["Application Services"]
+        WS["WebSocket"]
+    end
+
+    subgraph DATA["🗄️ DATA LAYER"]
+        DB[("Database")]
+        CONFIG["Environment Configuration"]
+    end
+
+    subgraph INTEGRATIONS["🔗 EXTERNAL SERVICES"]
+        AI["AI / OpenAI API"]
+        GOOGLE["Google OAuth"]
+        WA["WhatsApp Cloud API"]
+    end
+
+    U --> WEB
+    WEB --> UI
+    UI --> API
+    API --> AUTH
+    API --> SERVICES
+    API <--> WS
+    SERVICES --> DB
+    SERVICES --> CONFIG
+    SERVICES --> AI
+    SERVICES --> GOOGLE
+    SERVICES --> WA
+    WS <--> WEB
 ```
+
+*Architecture overview: integrations and capabilities depend on their respective implementation and configuration.*
 
 ---
 
-## 🛠️ Technology Stack
+## 🛠️ 04. Technology Stack
 
-### Backend
+### Backend Technologies
 
-\<p>
-&#x20; \<img src="[https://skillicons.dev/icons?i=python,fastapi,sqlite,postgres,openai](https://skillicons.dev/icons?i=python,fastapi,sqlite,postgres,openai)" />
-\</p>
+<p>
+  <img src="https://skillicons.dev/icons?i=python,fastapi,sqlite" alt="Backend Technologies"/>
+</p>
 
 - Python
 - FastAPI
 - SQLAlchemy
-- SQLite / compatible database configuration
-- JWT Authentication
+- SQLite-compatible database configuration
+- JWT authentication
 - REST API
-- WebSockets
-- OpenAI API integration
+- WebSocket communication
 
-### Frontend
+### Frontend Technologies
 
-\<p>
-&#x20; \<img src="[https://skillicons.dev/icons?i=nextjs,react,typescript,javascript,tailwind,html,css](https://skillicons.dev/icons?i=nextjs,react,typescript,javascript,tailwind,html,css)" />
-\</p>
+<p>
+  <img src="https://skillicons.dev/icons?i=javascript,typescript,react,nextjs,html,css" alt="Frontend Technologies"/>
+</p>
 
-- Next.js
+- JavaScript
+- TypeScript
 - React
-- TypeScript / JavaScript
+- Next.js
 - HTML5
 - CSS3
 
-### Integrations & Tools
+### AI & Integrations
 
-\<p>
-&#x20; \<img src="[https://skillicons.dev/icons?i=google,git,github,vscode,docker](https://skillicons.dev/icons?i=google,git,github,vscode,docker)" />
-\</p>
+<p>
+  <img src="https://skillicons.dev/icons?i=openai,google" alt="AI and Integrations"/>
+</p>
 
+- OpenAI API
 - Google OAuth 2.0
 - WhatsApp Business Cloud API
-- Git & GitHub
-- Docker (where configured)
+
+### Development Tools
+
+<p>
+  <img src="https://skillicons.dev/icons?i=git,github,vscode,docker,linux" alt="Development Tools"/>
+</p>
+
+- Git
+- GitHub
+- Visual Studio Code
+- Docker
+- Linux
 
 ---
 
-## 📁 Project Structure
+## 🏗️ 05. Project Organization
+
+The repository contains the web application and supporting backend components.
 
 ```text
 HP/
 │
 ├── apps/
 │   └── web/
-│       └── Web Application
+│       └── Frontend Application
 │
 ├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── models/
-│   │   ├── services/
-│   │   └── database/
-│   │
-│   ├── main.py
-│   └── requirements.txt
+│   └── Backend Services
 │
 ├── .env.example
 ├── .gitignore
 ├── README.md
+│
 └── ...
 ```
 
-*Directory names are illustrative; adjust them to match the actual repository.*
+The backend and frontend are maintained as separate application components.
 
 ---
 
-## 🚀 Getting Started
+## 🚀 06. Installation & Setup
 
-### 1. Clone the Repository
+Follow these instructions to set up HP locally.
+
+### Prerequisites
+
+Make sure you have:
+
+- Python 3.10+
+- Node.js and npm
+- Git
+- A code editor such as Visual Studio Code
+
+### Step 1 — Clone the Repository
 
 ```bash
 git clone https://github.com/Hitesh2810/hp.git
+```
+
+Navigate into the project:
+
+```bash
 cd hp
 ```
 
-### 2. Configure Environment Variables
+### Step 2 — Configure Environment Variables
 
-Create a local `.env` file using the example template.
+Create a local environment file using the example template.
 
-```bash
-cp .env.example .env
-```
-
-On Windows PowerShell:
+**Windows PowerShell**
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Configure the required environment variables:
+**Linux / macOS**
+
+```bash
+cp .env.example .env
+```
+
+Configure the required variables in your local `.env` file.
 
 ```env
-# Web
+# ==========================
+# WEB CONFIGURATION
+# ==========================
+
 NEXT_PUBLIC_HP_API_URL=http://127.0.0.1:8000
 NEXT_PUBLIC_HP_WS_URL=ws://127.0.0.1:8000
 
-# Backend
+# ==========================
+# BACKEND CONFIGURATION
+# ==========================
+
 HP_DATABASE_URL=sqlite+aiosqlite:///./hp.db
 HP_JWT_SECRET=your-local-jwt-secret
 HP_OPENAI_API_KEY=your-openai-api-key
 HP_OPENAI_MODEL=gpt-4o-mini
 
-# Google OAuth
+# ==========================
+# GOOGLE OAUTH
+# ==========================
+
 GOOGLE_CLIENT_ID=your-google-client-id
 GOOGLE_CLIENT_SECRET=your-google-client-secret
+
 GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/api/v1/oauth/google/callback
 
-# Application
+# ==========================
+# APPLICATION CONFIGURATION
+# ==========================
+
 HP_WEB_APP_URL=http://localhost:3000
 HP_TOKEN_ENCRYPTION_KEY=your-local-encryption-key
 
-# WhatsApp Business Cloud API
+# ==========================
+# WHATSAPP BUSINESS API
+# ==========================
+
 WHATSAPP_TOKEN=your-whatsapp-token
 WHATSAPP_PHONE_NUMBER_ID=your-phone-number-id
 WHATSAPP_VERIFY_TOKEN=your-verification-token
 ```
 
-⚠️ **Security:** Never commit `.env`, API keys, OAuth secrets, JWT secrets, or encryption keys to GitHub.
+**Security Notice:** Never upload your real `.env` file, API keys, OAuth credentials, or encryption keys to GitHub.
 
-### 3. Backend Setup
+### Step 3 — Backend Setup
+
+Open a terminal and navigate to the backend directory.
 
 ```bash
 cd backend
+```
 
+Create a Python virtual environment:
+
+```bash
 python -m venv venv
 ```
 
-Activate the virtual environment:
+Activate it.
 
-**Windows**
+**Windows:**
 
 ```powershell
 venv\Scripts\activate
 ```
 
-**Linux / macOS**
+**Linux / macOS:**
 
 ```bash
 source venv/bin/activate
 ```
 
-Install dependencies:
+Install dependencies using the backend requirements file, if provided:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Start the backend using the entry point configured in your project. For example:
+Start the backend using its configured application entry point.
+
+For example, if the entry point is `main.py` and exposes `app`:
 
 ```bash
 uvicorn main:app --reload --port 8000
 ```
 
-### 4. Frontend Setup
+### Step 4 — Frontend Setup
 
 Open another terminal:
 
 ```bash
 cd apps/web
+```
+
+Install dependencies:
+
+```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm run dev
 ```
 
-Open:
+Open the application in your browser:
 
 ```text
 http://localhost:3000
 ```
 
-Backend API:
-
-```text
-http://127.0.0.1:8000
-```
-
 ---
 
-## 🔌 API & Integrations
+## 🔌 07. API & Integrations
 
-HP is designed around modular API communication.
+HP is designed to communicate with external services through modular backend integrations.
 
-| Integration        | Purpose                                         |
-| ------------------ | ----------------------------------------------- |
-| Google OAuth       | Google account authentication and authorization |
-| OpenAI             | AI-powered application capabilities             |
-| WhatsApp Cloud API | WhatsApp Business integration                   |
-| REST API           | Frontend-backend communication                  |
-| WebSocket          | Real-time communication                         |
+| Service | Purpose |
+|---|---|
+| OpenAI API | AI-related application capabilities |
+| Google OAuth 2.0 | Google account authorization |
+| WhatsApp Cloud API | WhatsApp Business integration |
+| REST API | Application data communication |
+| WebSocket | Real-time communication |
 
-API documentation may be available through the FastAPI documentation interface when the backend is running:
+### API Documentation
+
+When the FastAPI backend is running, interactive API documentation can be accessed at:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
+Alternative documentation:
+
+```text
+http://127.0.0.1:8000/redoc
+```
+
 ---
 
-## 🔒 Security First
+## 🔐 08. Security & Privacy
 
-Security is an important part of the HP architecture.
+Security is a fundamental consideration in the HP development process.
 
-- Environment-based secret management.
-- JWT-based authentication configuration.
-- OAuth 2.0 integration.
-- Protected backend endpoints.
+Key security considerations include:
+
+- Environment-based credential management.
+- JWT authentication configuration.
+- OAuth 2.0 authorization.
+- Backend endpoint protection.
 - Token encryption configuration.
-- Secure API communication.
-- Separation of application configuration and source code.
+- Secure handling of API credentials.
+- Separation of configuration and application source code.
 
-**Never publish production credentials or sensitive configuration files.**
+**Never expose sensitive credentials in public repositories.**
 
 ---
 
-## 🗺️ Development Roadmap
+## 🗺️ 09. Development Roadmap
 
-- [x] Initial project structure
-- [x] Backend and web application foundations
+The following roadmap represents planned development milestones.
+
+- [x] Initial repository structure
+- [x] Backend and frontend foundations
 - [x] Environment configuration
 - [x] Google OAuth integration foundations
-- [x] API architecture
+- [x] REST API architecture
 - [ ] Complete AI assistant experience
 - [ ] Advanced productivity dashboard
-- [ ] Expanded third-party integrations
-- [ ] Enhanced analytics and insights
+- [ ] Expanded automation capabilities
+- [ ] Additional third-party integrations
+- [ ] Advanced analytics and insights
 - [ ] Comprehensive testing
 - [ ] Production deployment
-- [ ] Advanced personalization
+- [ ] Enhanced personalization
 
 ---
 
-## 📸 Screenshots & Demo
+## 📸 10. Application Preview
 
-\<p align="center">
-&#x20; \<b>Coming Soon — Explore the HP Interface\</b>
-\</p>
+The application screenshot gallery will be updated as development progresses.
 
-Add your actual application screenshots here:
+**Planned showcase:**
 
-| Dashboard                | AI Assistant                |
-| ------------------------ | --------------------------- |
-| Add dashboard screenshot | Add AI assistant screenshot |
+| Dashboard | AI Assistant |
+|---|---|
+| Application dashboard preview | AI assistant preview |
 
-| Integrations                | Settings                |
-| --------------------------- | ----------------------- |
-| Add integrations screenshot | Add settings screenshot |
+| Integrations | Settings |
+|---|---|
+| Integration management preview | Configuration preview |
 
----
-
-## 💡 Project Vision
-
-The future of productivity should be intelligent, connected, and effortless.
-
-HP aims to evolve into a unified personal productivity ecosystem where AI, automation, integrations, and intelligent workflows work together.
-
-**One platform. One experience. Limitless possibilities.**
+*Actual application screenshots will be added here.*
 
 ---
 
-## 👨‍💻 Developer
+## 🌟 11. Why HP?
 
-\<p align="center">
-&#x20; \<img src="[https://github.com/Hitesh2810.png](https://github.com/Hitesh2810.png)" width="120" height="120" style="border-radius:50%" alt="Developer Avatar"/>
-\</p>
+Traditional productivity workflows often require switching between different platforms, managing disconnected information, and repeating manual tasks.
 
-\<h3 align="center">Hitesh Kumar S.\</h3>
+HP aims to bring these experiences closer together.
 
-\<p align="center">
-&#x20; Software Developer | AI & ML Enthusiast | Full-Stack Developer
-\</p>
+**Our principles:**
 
-\<p align="center">
-&#x20; \<a href="[https://github.com/Hitesh2810](https://github.com/Hitesh2810)">
-&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Hitesh2810-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Hitesh2810-181717?style=for-the-badge\&logo=github)"/>
-&#x20; \</a>
-\</p>
+- Simplicity — Keep workflows easy to understand.
+- Intelligence — Integrate AI where it adds practical value.
+- Connectivity — Bring different services together.
+- Security — Protect application data and credentials.
+- Scalability — Build a modular foundation for future growth.
 
 ---
 
-## ⭐ Support the Project
+## 🔮 12. Future Possibilities
 
-If you find HP interesting:
+HP is designed with room to evolve.
 
-- ⭐ Star the repository.
-- 🍴 Fork the project.
-- 🐛 Report bugs and issues.
-- 💡 Suggest new features.
-- 🤝 Contribute to development.
+Future development possibilities include:
+
+- Intelligent personal assistance.
+- Workflow automation.
+- Context-aware productivity.
+- Unified communication.
+- Personalized dashboards.
+- Smart notifications.
+- AI-powered insights.
+- Cross-platform experiences.
+
+These are development goals, not claims of currently available functionality.
 
 ---
 
-\<p align="center">
-&#x20; \<img src="[https://capsule-render.vercel.app/api?type=waving&color=0:00D9FF,50:7B61FF,100:111827&height=140&section=footer](https://capsule-render.vercel.app/api?type=waving\&color=0:00D9FF,50:7B61FF,100:111827\&height=140\&section=footer)" width="100%"/>
-\</p>
+## 👨‍💻 13. Developer
 
-\<h3 align="center">⚡ HP — Human Productivity\</h3>
+<div align="center">
 
-\<p align="center">
-&#x20; \<i>Think Smarter. Build Better. Achieve More.\</i>
-\</p>
+<img src="https://github.com/Hitesh2810.png" width="140" alt="Hitesh Kumar GitHub Avatar"/>
 
-\<p align="center">
-&#x20; Made with ❤️ by Hitesh Kumar S.
-\</p>
+### Hitesh Kumar S.
+
+**Software Developer | AI & ML Enthusiast | Full-Stack Developer**
+
+<p>
+  <a href="https://github.com/Hitesh2810">
+    <img src="https://img.shields.io/badge/GitHub-Hitesh2810-181717?style=for-the-badge&logo=github" />
+  </a>
+</p>
+
+</div>
+
+---
+
+## 🤝 14. Contributions
+
+Contributions, suggestions, and feedback are welcome.
+
+To contribute:
+
+1. Fork this repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Commit your changes.
+5. Submit a pull request.
+
+```bash
+git checkout -b feature/your-feature
+git add .
+git commit -m "Add: your feature"
+git push origin feature/your-feature
+```
+
+---
+
+## ⭐ 15. Support HP
+
