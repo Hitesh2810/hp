@@ -1,39 +1,58 @@
-⚡ HP — Human Productivity
+
 <div align="center">
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=30&pause=1000&color=00D9FF&center=true&vCenter=true&width=850&lines=Welcome+to+HP.;Think+Smarter.+Work+Faster.;Your+Personal+AI+Assistant.;Intelligence+Meets+Productivity." alt="HP animated introduction" />
-Your Personal AI-Powered Productivity Ecosystem
-One Platform. One Experience. Smarter Productivity.
-<p>
-  <img src="https://img.shields.io/badge/AI-POWERED-00D9FF?style=for-the-badge&logo=openai&logoColor=white" alt="AI powered" />
-  <img src="https://img.shields.io/badge/PLATFORM-WEB%20%26%20DESKTOP-7B61FF?style=for-the-badge&logo=electron&logoColor=white" alt="Web and desktop" />
-  <img src="https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-00C853?style=for-the-badge" alt="In development" />
-  <img src="https://img.shields.io/badge/BUILT%20WITH-PASSION-FF4B91?style=for-the-badge&logo=heart&logoColor=white" alt="Built with passion" />
-</p>
-Repository • Features • Architecture • Quick Setup • Developer
+
+# ⚡ HP — Human Productivity
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=30&pause=1000&color=00D9FF&center=true&vCenter=true&width=850&lines=Welcome+to+HP.;Think+Smarter.+Work+Faster.;Your+Personal+AI+Assistant.;Intelligence+Meets+Productivity." alt="HP Animated Introduction" />
+
+### Your Personal AI-Powered Productivity Ecosystem
+
+**One Platform. One Experience. Smarter Productivity.**
+
+<img src="https://img.shields.io/badge/AI-POWERED-00D9FF?style=for-the-badge&logo=openai&logoColor=white" />
+<img src="https://img.shields.io/badge/PLATFORM-WEB%20%26%20DESKTOP-7B61FF?style=for-the-badge&logo=electron&logoColor=white" />
+<img src="https://img.shields.io/badge/STATUS-IN%20DEVELOPMENT-00C853?style=for-the-badge" />
+<img src="https://img.shields.io/badge/BUILT%20WITH-PASSION-FF4B91?style=for-the-badge&logo=heart&logoColor=white" />
+
+**[Repository](https://github.com/Hitesh2810/hp) • [Features](#-features) • [Architecture](#-architecture) • [Quick Setup](#-quick-setup) • [Developer](#-developer)**
+
 </div>
+
 ---
-🌌 About HP
-HP (Human Productivity) is an AI-powered personal productivity assistant designed to bring everyday digital activities, intelligent assistance, and application automation into one unified ecosystem.
+
+## 🌌 About HP
+
+**HP (Human Productivity)** is an AI-powered personal productivity assistant designed to bring everyday digital activities, intelligent assistance, and application automation into one unified ecosystem.
+
 It combines a modern web interface, desktop application, backend services, and a secure Windows local agent to make digital workflows simpler and more efficient.
-💫 Our Vision
+
+### 💫 Our Vision
+
 > Technology should simplify human life, amplify creativity, and make productivity effortless.
+
 ---
-✨ Features
-Feature	Capabilities
-🤖 AI Assistant	AI-powered interactions and productivity workflows
-🖥️ Desktop Integration	Electron-based desktop application
-⚙️ Windows Automation	Launch applications and manage supported system functions
-🌐 Browser Automation	Search the web using Edge or Chrome
-📁 File Management	Search, count, create, move, and manage files through supported tools
-📊 System Monitoring	View CPU, RAM, and system information
-🔊 System Controls	Volume, mute, and supported power actions
-📧 Gmail Integration	Search emails and create drafts
-📅 Google Calendar	Read, create, update, and delete events with confirmation
-🔐 Secure Pairing	Authenticated Windows agent with device pairing
-🚨 Emergency Stop	Pause and resume local automation
-🔄 Real-Time Communication	REST API and WebSocket infrastructure
-🪟 Windows Assistant
+
+## ✨ Features
+
+| Feature | Capabilities |
+|---|---|
+| 🤖 AI Assistant | AI-powered interactions and productivity workflows |
+| 🖥️ Desktop Integration | Electron-based desktop application |
+| ⚙️ Windows Automation | Launch applications and manage supported system functions |
+| 🌐 Browser Automation | Search the web using Edge or Chrome |
+| 📁 File Management | Search, count, create, move, and manage files |
+| 📊 System Monitoring | View CPU, RAM, and system information |
+| 🔊 System Controls | Volume, mute, and supported power actions |
+| 📧 Gmail Integration | Search emails and create drafts |
+| 📅 Google Calendar | Read, create, update, and delete events with confirmation |
+| 🔐 Secure Pairing | Authenticated Windows agent with device pairing |
+| 🚨 Emergency Stop | Pause and resume local automation |
+| 🔄 Real-Time Communication | REST API and WebSocket infrastructure |
+
+### 🪟 Windows Assistant
+
 Examples of supported requests:
+
 ```text
 Open Notepad
 Open Microsoft Word
@@ -46,10 +65,15 @@ Show my CPU and RAM usage
 Find my PDF documents
 Count all images in my Pictures folder
 ```
+
 Sensitive or disruptive operations require confirmation. File deletion uses the Windows Recycle Bin.
+
 ---
-🧠 Architecture
+
+## 🧠 Architecture
+
 HP follows a modular architecture connecting the frontend, backend, desktop application, local agent, and external services.
+
 ```mermaid
 flowchart TB
     USER(["👤 User"])
@@ -94,187 +118,291 @@ flowchart TB
     GOOGLE --> GMAIL
     GOOGLE --> CALENDAR
 ```
+
 ---
-🛠️ Technology Stack
-Backend
+
+## 🛠️ Technology Stack
+
+### Backend
+
 <p>
-  <img src="https://skillicons.dev/icons?i=python,fastapi,sqlite" alt="Backend technology stack" />
+<img src="https://skillicons.dev/icons?i=python,fastapi,sqlite" alt="Backend Technologies" />
 </p>
-Python and FastAPI
-SQLAlchemy and SQLite-compatible database configuration
-JWT authentication
-REST API and WebSocket
-Frontend & Desktop
+
+- Python
+- FastAPI
+- SQLAlchemy
+- SQLite-compatible database configuration
+- JWT Authentication
+- REST API
+- WebSocket
+
+### Frontend & Desktop
+
 <p>
-  <img src="https://skillicons.dev/icons?i=javascript,typescript,react,nextjs,html,css,electron" alt="Frontend and desktop technology stack" />
+<img src="https://skillicons.dev/icons?i=javascript,typescript,react,nextjs,html,css,electron" alt="Frontend and Desktop Technologies" />
 </p>
-JavaScript and TypeScript
-React and Next.js
-HTML5 and CSS3
-Electron
-AI & Integrations
+
+- JavaScript
+- TypeScript
+- React
+- Next.js
+- HTML5 & CSS3
+- Electron
+
+### AI & Integrations
+
 <p>
-  <img src="https://skillicons.dev/icons?i=openai,google" alt="AI and integrations technology stack" />
+<img src="https://skillicons.dev/icons?i=openai,google" alt="AI and Integration Technologies" />
 </p>
-OpenAI API
-Google OAuth 2.0
-Gmail API
-Google Calendar API
-WhatsApp Business Cloud API integration configuration
-Development Tools
+
+- OpenAI API
+- Google OAuth 2.0
+- Gmail API
+- Google Calendar API
+- WhatsApp Business Cloud API integration configuration
+
+### Development Tools
+
 <p>
-  <img src="https://skillicons.dev/icons?i=git,github,vscode,docker,linux" alt="Development tools" />
+<img src="https://skillicons.dev/icons?i=git,github,vscode,docker,linux" alt="Development Tools" />
 </p>
-Git and GitHub
-Visual Studio Code
-Docker
-Linux
+
+- Git & GitHub
+- Visual Studio Code
+- Docker
+- Linux
+
 ---
-🏗️ Project Structure
+
+## 🏗️ Project Structure
+
 ```text
 HP/
+│
 ├── apps/
 │   ├── desktop/          # Electron desktop application
 │   └── web/              # Web frontend
+│
 ├── backend/              # FastAPI backend and integrations
+│
 ├── local-agent/          # Authenticated Windows local agent
+│
 ├── .env.example          # Environment template
 ├── README.md
 └── ...
 ```
+
 ---
-🚀 Quick Setup
-Requirements
-Python
-Node.js and npm
-Git
-Run locally
+
+## 🚀 Quick Setup
+
+### Requirements
+
+- Python
+- Node.js and npm
+- Git
+
+### Run Locally
+
 ```bash
 # Clone the repository
 git clone https://github.com/Hitesh2810/hp.git
+
+# Navigate into the project
 cd hp
 
-# Create your local environment file (Windows PowerShell)
+# Configure environment
 Copy-Item .env.example .env
 
-# Start the web application
+# Install frontend dependencies
 cd apps/web
 npm install
+
+# Start the frontend
 npm run dev
 ```
-Configure the required backend and integration variables in `.env`. Launch the backend, Windows agent, and desktop application using the project's existing run configuration.
-Windows agent: Pair your PC from Settings → Windows local agent → Pair this Windows PC after launching the application.
-Important: Use either Electron-managed services or manually started backend/agent services. Do not run both modes on the same ports.
-Google OAuth callback URI:
+
+Configure the required backend and integration variables in `.env`.
+
+For the desktop application and Windows agent, install the Python requirements and launch Electron using the project's desktop configuration.
+
+**Windows Agent:** Pair your PC from **Settings → Windows Local Agent → Pair this Windows PC** after launching the application.
+
+**Important:** Use either Electron-managed services or manually started backend/agent services. Do not run both modes on the same ports.
+
+### Google OAuth Callback
+
 ```text
 http://127.0.0.1:8000/api/v1/oauth/google/callback
 ```
+
 Never commit `.env`, API keys, OAuth secrets, or encryption keys.
+
 ---
-🔌 API & Integrations
-Integration	Purpose
-OpenAI API	AI-related capabilities
-Google OAuth 2.0	Secure Google account authorization
-Gmail API	Email search and draft creation
-Google Calendar API	Calendar management
-WhatsApp Cloud API	WhatsApp Business integration
-REST API	Backend communication
-WebSocket	Real-time communication
-When the backend is running, API documentation is available at:
-Swagger: `http://127.0.0.1:8000/docs`
-ReDoc: `http://127.0.0.1:8000/redoc`
+
+## 🔌 API & Integrations
+
+| Integration | Purpose |
+|---|---|
+| OpenAI API | AI-related capabilities |
+| Google OAuth 2.0 | Secure Google account authorization |
+| Gmail API | Email search and draft creation |
+| Google Calendar API | Calendar management |
+| WhatsApp Cloud API | WhatsApp Business integration |
+| REST API | Backend communication |
+| WebSocket | Real-time communication |
+
+### API Documentation
+
+When the backend is running:
+
+- **Swagger:** http://127.0.0.1:8000/docs
+- **ReDoc:** http://127.0.0.1:8000/redoc
+
 ---
-🔐 Security & Privacy
-Authenticated communication between backend and local agent.
-Explicit Windows device pairing.
-JWT-based authentication configuration.
-Google OAuth 2.0 authorization.
-Encrypted OAuth token storage configuration.
-Environment-based secret management.
-Confirmation for sensitive operations.
-Emergency stop for local automation.
-Windows permissions and UAC remain in effect.
-Never expose credentials or private environment files in a public repository.
+
+## 🔐 Security & Privacy
+
+Security is an important part of HP's architecture.
+
+- Authenticated communication between backend and local agent.
+- Explicit Windows device pairing.
+- JWT-based authentication configuration.
+- Google OAuth 2.0 authorization.
+- Encrypted OAuth token storage configuration.
+- Environment-based secret management.
+- Confirmation for sensitive operations.
+- Emergency stop for local automation.
+- Windows permissions and UAC remain in effect.
+
+**Never expose credentials or private environment files in a public repository.**
+
 ---
-🧪 Testing
+
+## 🧪 Testing
+
 The project includes backend, frontend, and local-agent tests.
-Frontend checks:
+
+### Frontend Checks
+
 ```bash
 npx tsc --noEmit
 npm run lint
 npm run build
 ```
-Python tests:
+
+### Python Tests
+
 ```bash
 python -m pytest
 ```
-Run tests from the appropriate project directory and use a separate temporary database for backend tests.
----
-🗺️ Development Roadmap
-[x] Web application foundation
-[x] FastAPI backend foundation
-[x] Electron desktop integration
-[x] Windows local-agent architecture
-[x] Device pairing and automation controls
-[x] Google OAuth integration foundation
-[x] Gmail and Calendar workflows
-[x] Supported Windows application and file operations
-[ ] Expanded AI assistant capabilities
-[ ] Advanced workflow automation
-[ ] More third-party integrations
-[ ] Enhanced analytics and personalization
-[ ] Production deployment
----
-📸 Application Preview
-<div align="center">
-HP — Human Productivity
-Application screenshots and feature demonstrations will be showcased here as development progresses.
-Dashboard	AI Assistant
-Coming soon	Coming soon
 
-Windows Integration	Connected Services
-Coming soon	Coming soon
-</div>
+Run tests from the appropriate project directory and use a separate temporary database for backend tests.
+
 ---
-🌟 Why HP?
-HP aims to bring multiple digital workflows together in one place.
-Simplicity: Reduce unnecessary application switching.
-Intelligence: Bring AI into everyday productivity.
-Automation: Simplify repetitive digital activities.
-Connectivity: Integrate useful external services.
-Security: Keep user control and permissions central.
-Scalability: Build a foundation for future capabilities.
+
+## 🗺️ Development Roadmap
+
+- [x] Web application foundation
+- [x] FastAPI backend foundation
+- [x] Electron desktop integration
+- [x] Windows local-agent architecture
+- [x] Device pairing and automation controls
+- [x] Google OAuth integration foundation
+- [x] Gmail and Calendar workflows
+- [x] Supported Windows application and file operations
+- [ ] Expanded AI assistant capabilities
+- [ ] Advanced workflow automation
+- [ ] More third-party integrations
+- [ ] Enhanced analytics and personalization
+- [ ] Production deployment
+
 ---
-👨‍💻 Developer
+
+## 📸 Application Preview
+
 <div align="center">
-<img src="https://github.com/Hitesh2810.png" width="140" alt="Hitesh Kumar S. GitHub avatar" />
-Hitesh Kumar S.
-Software Developer | AI & ML Enthusiast | Full-Stack Developer
-<a href="https://github.com/Hitesh2810">
-  <img src="https://img.shields.io/badge/GitHub-Hitesh2810-181717?style=for-the-badge&logo=github" alt="GitHub profile" />
-</a>
-<a href="https://github.com/Hitesh2810/hp">
-  <img src="https://img.shields.io/badge/Explore-HP%20Repository-00D9FF?style=for-the-badge&logo=github&logoColor=white" alt="Explore HP repository" />
-</a>
+
+### HP — Human Productivity
+
+*Application screenshots and feature demonstrations will be showcased here as development progresses.*
+
+| Dashboard | AI Assistant |
+|---|---|
+| Coming soon | Coming soon |
+
+| Windows Integration | Connected Services |
+|---|---|
+| Coming soon | Coming soon |
+
 </div>
+
 ---
-🤝 Contributions
+
+## 🌟 Why HP?
+
+HP aims to bring multiple digital workflows together in one place.
+
+- **Simplicity:** Reduce unnecessary application switching.
+- **Intelligence:** Bring AI into everyday productivity.
+- **Automation:** Simplify repetitive digital activities.
+- **Connectivity:** Integrate useful external services.
+- **Security:** Keep user control and permissions central.
+- **Scalability:** Build a foundation for future capabilities.
+
+---
+
+## 👨‍💻 Developer
+
+<div align="center">
+
+<img src="https://github.com/Hitesh2810.png" width="140" alt="Developer GitHub Avatar" />
+
+### Hitesh Kumar S.
+
+**Software Developer | AI & ML Enthusiast | Full-Stack Developer**
+
+<a href="https://github.com/Hitesh2810">
+<img src="https://img.shields.io/badge/GitHub-Hitesh2810-181717?style=for-the-badge&logo=github" alt="GitHub Profile" />
+</a>
+
+<a href="https://github.com/Hitesh2810/hp">
+<img src="https://img.shields.io/badge/Explore-HP%20Repository-00D9FF?style=for-the-badge&logo=github&logoColor=white" alt="Explore Repository" />
+</a>
+
+</div>
+
+---
+
+## 🤝 Contributions
+
 Contributions, ideas, and feedback are welcome.
-Fork the repository.
-Create a feature branch.
-Commit your changes.
-Open a pull request.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Open a pull request.
+
 ```bash
 git checkout -b feature/your-feature
 git add .
 git commit -m "Add: your feature"
 git push origin feature/your-feature
 ```
+
 ---
-⭐ Support HP
+
+## ⭐ Support HP
+
 If you find this project interesting, consider giving the repository a ⭐ on GitHub.
+
 <div align="center">
-⚡ HP — Human Productivity
-Think Smarter. Work Faster. Achieve More.
-Building a smarter way to work, one feature at a time.
+
+### ⚡ HP — Human Productivity
+
+**Think Smarter. Work Faster. Achieve More.**
+
+*Building a smarter way to work, one feature at a time.*
+
 </div>
