@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     )
     web_app_url: str = "http://localhost:3000"
     token_encryption_key: str = ""
+    local_agent_url: str = "http://127.0.0.1:8765"
+    local_agent_token: str = ""
 
 
 settings = Settings()

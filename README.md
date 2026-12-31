@@ -169,20 +169,16 @@ The repository contains the web application and supporting backend components.
 HP/
 │
 ├── apps/
-│   └── web/
-│       └── Frontend Application
+│   ├── desktop/       Electron desktop shell
+│   └── web/           React / Next.js frontend
 │
-├── backend/
-│   └── Backend Services
-│
+├── backend/           FastAPI API and Google integrations
+├── local-agent/       Authenticated Windows tools
 ├── .env.example
-├── .gitignore
 ├── README.md
-│
-└── ...
 ```
 
-The backend and frontend are maintained as separate application components.
+The desktop shell starts the API and local agent. The web frontend is started separately in development.
 
 ---
 
@@ -242,7 +238,7 @@ NEXT_PUBLIC_HP_WS_URL=ws://127.0.0.1:8000
 # ==========================
 
 HP_DATABASE_URL=sqlite+aiosqlite:///./hp.db
-HP_JWT_SECRET=your-local-jwt-secret
+HP_JWT_SECRET=generate-a-unique-random-value-at-least-32-characters
 HP_OPENAI_API_KEY=your-openai-api-key
 HP_OPENAI_MODEL=gpt-4o-mini
 
@@ -260,7 +256,7 @@ GOOGLE_REDIRECT_URI=http://127.0.0.1:8000/api/v1/oauth/google/callback
 # ==========================
 
 HP_WEB_APP_URL=http://localhost:3000
-HP_TOKEN_ENCRYPTION_KEY=your-local-encryption-key
+HP_TOKEN_ENCRYPTION_KEY=generate-a-fernet-key-see-below
 
 # ==========================
 # WHATSAPP BUSINESS API
@@ -273,6 +269,8 @@ WHATSAPP_VERIFY_TOKEN=your-verification-token
 
 **Security Notice:** Never upload your real `.env` file, API keys, OAuth credentials, or encryption keys to GitHub.
 
+Generate unique local secrets rather than using the placeholders above. After installing the backend dependencies, create a JWT secret with `python -c "import secrets; print(secrets.token_urlsafe(48))"` and a token-encryption key with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`. Keep both private and back up the encryption key securely; existing encrypted OAuth tokens cannot be decrypted if it is lost.
+
 ### Step 3 — Backend Setup
 
 Open a terminal and navigate to the backend directory.
@@ -284,35 +282,34 @@ cd backend
 Create a Python virtual environment:
 
 ```bash
-python -m venv venv
+python -m venv ..\.venv
 ```
 
 Activate it.
 
-**Windows:**
+**Windows PowerShell:**
 
 ```powershell
-venv\Scripts\activate
+..\.venv\Scripts\Activate.ps1
 ```
 
 **Linux / macOS:**
 
 ```bash
-source venv/bin/activate
+source ../.venv/bin/activate
 ```
 
-Install dependencies using the backend requirements file, if provided:
+Install backend and Windows-agent dependencies into the same Python environment:
 
-```bash
-pip install -r requirements.txt
+```powershell
+python -m pip install -r requirements.txt
+python -m pip install -r ..\local-agent\requirements.txt
 ```
 
-Start the backend using its configured application entry point.
+Start the backend from `backend` using its actual application entry point:
 
-For example, if the entry point is `main.py` and exposes `app`:
-
-```bash
-uvicorn main:app --reload --port 8000
+```powershell
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 ### Step 4 — Frontend Setup
@@ -340,6 +337,88 @@ Open the application in your browser:
 ```text
 http://localhost:3000
 ```
+
+### Windows local assistant
+
+The local Windows agent is an authenticated, loopback-only service. The Electron shell starts the API and agent on `127.0.0.1` (ports `8000` and `8765`) and generates a shared in-memory token; it does not require saving that token in `.env`. In development, install the Python dependencies into an environment and point Electron at that interpreter:
+
+```powershell
+# From the repository root; skip if you already created and populated a Python environment.
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt -r local-agent\requirements.txt
+
+# Start the web app in one terminal.
+Set-Location apps\web
+npm install
+npm run dev
+```
+
+In another terminal, launch the desktop shell (it starts the API and local agent). Keep the web app running:
+
+```powershell
+Set-Location D:\hk\apps\desktop
+$env:HP_PYTHON_EXECUTABLE = "D:\hk\.venv\Scripts\python.exe"
+npm install
+npm start
+```
+
+If the repository is in a different folder, adjust the two absolute paths. On first launch, open **Settings → Windows local agent → Pair this Windows PC** and approve the pairing prompt. The UI then shows pairing, system status, authorized folders, and recent audit entries. Use **Emergency stop automation** to stop local-agent requests; use **Resume automation** to re-enable them. Unpairing requires confirmation. The optional Electron tray menu reports service status; the app does not register itself to start with Windows.
+
+For a manual agent/API run instead of Electron, use the same unpredictable token value in both terminals. Generate one with `python -c "import secrets; print(secrets.token_hex(32))"`, then paste that value in place of `<same-token>` below:
+
+```powershell
+# Terminal 1
+$env:HP_LOCAL_AGENT_TOKEN = "<same-token>"
+Set-Location D:\hk\local-agent
+python -m uvicorn main:app --host 127.0.0.1 --port 8765
+
+# Terminal 2
+$env:HP_LOCAL_AGENT_TOKEN = "<same-token>"
+Set-Location D:\hk\backend
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+Run the web app as shown above. Pair from its Settings page. Do not start Electron at the same time as manually launched services on those ports. `GET http://127.0.0.1:8765/health` reports service health, not authorization; local tools require both a valid token and an explicitly paired device. Windows ACLs and UAC remain in force. To limit file scope, set `HP_AUTHORIZED_DIRS` to one or more approved folder paths separated by semicolons before starting the agent; otherwise mounted drives are considered and normal Windows access checks apply. Destructive or disruptive operations require confirmation; file deletion uses the Recycle Bin.
+
+### Connect Google services
+
+Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, `HP_JWT_SECRET` (a unique value of at least 32 characters), and `HP_TOKEN_ENCRYPTION_KEY` in the local `.env`. Configure the same redirect URI in the Google OAuth client, start HP, and connect Gmail or Google Calendar from **Apps**. Gmail draft creation requires the `gmail.compose` scope; if Gmail was authorized before that scope was added, disconnect and authorize it again. Google actions are available only after a successful OAuth connection. Sending email, event changes, and deletion require explicit confirmation.
+
+---
+
+## 🧪 Windows testing guide and current limits
+
+### Automated checks
+
+From the repository root:
+
+```powershell
+Set-Location apps\web
+npx tsc --noEmit
+npm run lint
+npm run build
+
+Set-Location D:\hk\backend
+$env:HP_DATABASE_URL = "sqlite+aiosqlite:///C:/Users/$env:USERNAME/AppData/Local/Temp/hp-tests.db"
+$env:HP_JWT_SECRET = "development-only-change-me"
+..\.venv\Scripts\python.exe -m pytest tests -q
+
+Set-Location D:\hk
+.\.venv\Scripts\python.exe -m pytest local-agent\tests\test_agent.py -q
+```
+
+Use a temporary database path for tests; do not point test commands at an existing user database.
+
+### Real-world smoke test
+
+1. Start HP using the steps above, pair the device, and confirm the dashboard reports the agent as **Paired**.
+2. In chat, try **“Open Notepad”**, **“Set volume to 30%”**, **“Show my CPU and RAM usage”**, **“Count all images in my Pictures folder”**, and **“Find my PDF documents”**. These commands invoke registered tools; results may be partial when Windows denies access to a folder.
+3. In Settings, use file search and folder creation on a test folder; verify the resulting path before using move or delete operations. Confirm the prompt before any state-changing operation.
+4. Try **“Search the web for Windows 11 accessibility settings”** or **“Open Chrome and search for Facebook”**. Browser automation uses Edge by default, or Chrome when requested; it opens a separate browser session rather than reusing an existing profile.
+5. Connect Google services in Apps, then verify inbox search/drafting and calendar read/create/update/delete. Check that drafts remain unsent and consequential actions wait for confirmation.
+6. Test sleep, shutdown, and restart only when ready to interrupt the machine; each requires confirmation. Test **Emergency stop automation**, verify local tools report that automation is stopped, then resume.
+
+The present implementation is incremental, not unrestricted OS control. Text chat can resolve installed Start-menu applications, lock, volume/mute, metrics, file count/search/folder, browser searches, and confirmation-required power requests. File move/rename/delete and broader window controls are available only where exposed as explicit UI/API tools, not as arbitrary natural-language shell execution. Browser form submission/downloads have confirmation gates. Gmail attachment downloading, fully autonomous multi-step planning/history, full UI Automation coverage, wake-word/always-listening voice, and complete task-progress reporting are not implemented. Browser speech APIs, microphone availability, OAuth configuration, and Windows device capabilities can affect real-world behavior. Check the UI status/error message when a requested capability is unavailable; no action bypasses Windows security or UAC.
 
 ---
 

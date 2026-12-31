@@ -30,11 +30,12 @@ from app.integrations.google_calendar import (
 )
 from app.integrations.provider import IntegrationProvider, IntegrationStatus
 from app.models import GmailCredential, GoogleCalendarCredential
-from app.schemas import GmailSendRequest
+from app.schemas import GmailDraftCreate, GmailSendRequest
 
 router = APIRouter()
 GMAIL_SEND_SCOPE = "https://www.googleapis.com/auth/gmail.send"
 GMAIL_READ_SCOPE = "https://www.googleapis.com/auth/gmail.readonly"
+GMAIL_COMPOSE_SCOPE = "https://www.googleapis.com/auth/gmail.compose"
 
 
 class GmailProvider(IntegrationProvider):
@@ -80,7 +81,7 @@ async def connect_gmail(request: Request):
         "client_id": settings.google_client_id,
         "redirect_uri": settings.google_redirect_uri,
         "response_type": "code",
-        "scope": f"openid email {GMAIL_READ_SCOPE} {GMAIL_SEND_SCOPE}",
+        "scope": f"openid email {GMAIL_READ_SCOPE} {GMAIL_SEND_SCOPE} {GMAIL_COMPOSE_SCOPE}",
         "access_type": "offline",
         "prompt": "consent",
         "state": state,
@@ -170,6 +171,19 @@ async def _read_inbox_message(message_id: str, access_token: str) -> dict:
         header.get("name", "").lower(): header.get("value", "")
         for header in message.get("payload", {}).get("headers", [])
     }
+    attachments = []
+    parts = list(message.get("payload", {}).get("parts", []))
+    while parts:
+        part = parts.pop()
+        if part.get("filename") and part.get("body", {}).get("attachmentId"):
+            attachments.append(
+                {
+                    "filename": part["filename"],
+                    "mime_type": part.get("mimeType", "application/octet-stream"),
+                    "attachment_id": part["body"]["attachmentId"],
+                }
+            )
+        parts.extend(part.get("parts", []))
     return {
         "id": message.get("id"),
         "from": headers.get("from", "(Unknown sender)"),
@@ -177,6 +191,7 @@ async def _read_inbox_message(message_id: str, access_token: str) -> dict:
         "date": headers.get("date"),
         "snippet": message.get("snippet", ""),
         "body": _message_body(message.get("payload", {})),
+        "attachments": attachments,
     }
 
 
@@ -185,6 +200,7 @@ async def read_gmail_inbox(
     request: Request,
     limit: int = Query(default=5, ge=1, le=10),
     db: AsyncSession = Depends(get_db),
+    query: str = Query(default="", max_length=500),
 ):
     if not _local_request(request):
         raise HTTPException(status_code=403, detail="Gmail access is restricted to this device.")
@@ -195,15 +211,60 @@ async def read_gmail_inbox(
         raise HTTPException(status_code=404, detail="Gmail is not connected.")
 
     access_token = await _refresh_access_token(credential, db, _cipher())
+    params: dict[str, str | int | list[str]] = {"maxResults": limit}
+    if query.strip():
+        params["q"] = query.strip()
+    else:
+        params["labelIds"] = ["INBOX"]
     listing = await _google_request(
         "GET",
         f"{GOOGLE_API_BASE}/gmail/v1/users/me/messages",
         access_token,
-        params={"labelIds": ["INBOX"], "maxResults": limit},
+        params=params,
     )
     message_ids = [item["id"] for item in listing.json().get("messages", []) if item.get("id")]
     messages = await gather(*(_read_inbox_message(message_id, access_token) for message_id in message_ids))
     return {"messages": messages}
+
+
+@router.get("/integrations/gmail/search")
+async def search_gmail(
+    request: Request,
+    q: str = Query(min_length=1, max_length=500),
+    limit: int = Query(default=5, ge=1, le=10),
+    db: AsyncSession = Depends(get_db),
+):
+    return await read_gmail_inbox(request, limit, db, q)
+
+
+@router.post("/integrations/gmail/drafts")
+async def create_gmail_draft(
+    payload: GmailDraftCreate,
+    request: Request,
+    db: AsyncSession = Depends(get_db),
+):
+    if not _local_request(request):
+        raise HTTPException(status_code=403, detail="Gmail access is restricted to this device.")
+    credential = (
+        await db.execute(select(GmailCredential).order_by(GmailCredential.id).limit(1))
+    ).scalar_one_or_none()
+    if credential is None:
+        raise HTTPException(status_code=404, detail="Gmail is not connected.")
+    message = EmailMessage()
+    if payload.to_email:
+        message["To"] = payload.to_email
+    message["Subject"] = payload.subject
+    message.set_content(payload.body)
+    raw_message = base64.urlsafe_b64encode(message.as_bytes(policy=SMTP)).decode("ascii").rstrip("=")
+    access_token = await _refresh_access_token(credential, db, _cipher())
+    response = await _google_request(
+        "POST",
+        f"{GOOGLE_API_BASE}/gmail/v1/users/me/drafts",
+        access_token,
+        json={"message": {"raw": raw_message}},
+    )
+    draft = response.json()
+    return {"status": "drafted", "id": draft.get("id"), "to_email": payload.to_email, "subject": payload.subject}
 
 
 @router.post("/integrations/gmail/send")

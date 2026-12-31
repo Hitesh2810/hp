@@ -13,6 +13,7 @@ let lastBackendError = "";
 let onStatusChange = () => {};
 let stopping = false;
 let userDataDirectory;
+let localAgentToken = "";
 
 function getBackendDirectory() {
   const candidates = [
@@ -82,6 +83,7 @@ function startProcess(backendDirectory, userDataPath) {
       cwd: backendDirectory,
       env: {
         ...process.env,
+        ...(localAgentToken ? { HP_LOCAL_AGENT_TOKEN: localAgentToken } : {}),
         HP_DATABASE_URL: process.env.HP_DATABASE_URL || `sqlite+aiosqlite:///${databasePath}`,
         PYTHONUNBUFFERED: "1",
       },
@@ -171,10 +173,11 @@ function ensureBackend() {
   return startupPromise;
 }
 
-function initializeBackend({ userDataPath, onStatus }) {
+function initializeBackend({ userDataPath, onStatus, agentToken }) {
   stopping = false;
   onStatusChange = onStatus;
   userDataDirectory = userDataPath;
+  localAgentToken = agentToken || "";
   fs.mkdirSync(userDataPath, { recursive: true });
   logStream = fs.createWriteStream(path.join(userDataPath, "backend.log"), {
     flags: "a",

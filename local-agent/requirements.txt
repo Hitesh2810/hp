@@ -1,0 +1,13 @@
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+psutil>=7,<8
+python-dotenv>=1,<2
+pycaw>=20240210; platform_system == "Windows"
+comtypes>=1.4,<2; platform_system == "Windows"
+pywin32>=308; platform_system == "Windows"
+pywinauto>=0.6.9,<1; platform_system == "Windows"
+pypdf>=5,<7
+python-docx>=1.1,<2
+openpyxl>=3.1,<4
+send2trash>=1.8,<2
+playwright>=1.50,<2

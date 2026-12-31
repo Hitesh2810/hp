@@ -1,3 +1,4 @@
+import asyncio
 import base64
 from email.parser import BytesParser
 from email.policy import default
@@ -8,10 +9,16 @@ import jwt
 from fastapi.testclient import TestClient
 
 from app.config import settings
-from app.database import get_db
+from app.database import Base, engine, get_db
 from app.main import app
 
 
+async def _create_test_tables():
+    async with engine.begin() as connection:
+        await connection.run_sync(Base.metadata.create_all)
+
+
+asyncio.run(_create_test_tables())
 client = TestClient(app)
 
 
@@ -73,6 +80,127 @@ def test_google_calendar_events_requires_a_connection():
 
     assert response.status_code == 404
     assert response.json()["detail"] == "Google Calendar is not connected."
+
+
+def test_calendar_update_requires_confirmation():
+    response = client.patch(
+        "/api/v1/integrations/google-calendar/events/event-123",
+        json={
+            "summary": "Updated meeting",
+            "start_at": "2026-12-23T10:00:00+05:30",
+            "end_at": "2026-12-23T10:30:00+05:30",
+            "confirmed": False,
+        },
+    )
+    assert response.status_code == 422
+
+
+def test_calendar_delete_requires_confirmation():
+    response = client.request(
+        "DELETE",
+        "/api/v1/integrations/google-calendar/events/event-123",
+        json={"confirmed": False},
+    )
+    assert response.status_code == 422
+
+
+def test_calendar_update_preserves_description_when_unchanged(monkeypatch):
+    class FakeResult:
+        def scalar_one_or_none(self):
+            return object()
+
+    class FakeDatabase:
+        async def execute(self, query):
+            return FakeResult()
+
+    async def override_database():
+        yield FakeDatabase()
+
+    calls = {}
+
+    async def fake_refresh_token(credential, db, cipher):
+        return "access-token"
+
+    async def fake_google_request(method, url, token, **kwargs):
+        calls.update(method=method, url=url, kwargs=kwargs)
+        return httpx.Response(
+            200,
+            json={
+                "id": "event-123",
+                "summary": "Updated meeting",
+                "start": {"dateTime": "2026-12-23T10:00:00+05:30"},
+                "end": {"dateTime": "2026-12-23T10:30:00+05:30"},
+            },
+        )
+
+    from app.integrations import google_calendar
+
+    app.dependency_overrides[get_db] = override_database
+    monkeypatch.setattr(google_calendar, "_refresh_access_token", fake_refresh_token)
+    monkeypatch.setattr(google_calendar, "_google_request", fake_google_request)
+    monkeypatch.setattr(google_calendar, "_cipher", lambda: object())
+    try:
+        response = client.patch(
+            "/api/v1/integrations/google-calendar/events/event-123",
+            json={
+                "summary": "Updated meeting",
+                "start_at": "2026-12-23T10:00:00+05:30",
+                "end_at": "2026-12-23T10:30:00+05:30",
+                "confirmed": True,
+            },
+        )
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+
+    assert response.status_code == 200
+    assert calls["method"] == "PATCH"
+    assert calls["kwargs"]["json"] == {
+        "summary": "Updated meeting",
+        "start": {"dateTime": "2026-12-23T10:00:00+05:30"},
+        "end": {"dateTime": "2026-12-23T10:30:00+05:30"},
+    }
+
+
+def test_confirmed_calendar_delete_targets_the_selected_event(monkeypatch):
+    class FakeResult:
+        def scalar_one_or_none(self):
+            return object()
+
+    class FakeDatabase:
+        async def execute(self, query):
+            return FakeResult()
+
+    async def override_database():
+        yield FakeDatabase()
+
+    calls = {}
+
+    async def fake_refresh_token(credential, db, cipher):
+        return "access-token"
+
+    async def fake_google_request(method, url, token, **kwargs):
+        calls.update(method=method, url=url, kwargs=kwargs)
+        return httpx.Response(204)
+
+    from app.integrations import google_calendar
+
+    app.dependency_overrides[get_db] = override_database
+    monkeypatch.setattr(google_calendar, "_refresh_access_token", fake_refresh_token)
+    monkeypatch.setattr(google_calendar, "_google_request", fake_google_request)
+    monkeypatch.setattr(google_calendar, "_cipher", lambda: object())
+    try:
+        response = client.request(
+            "DELETE",
+            "/api/v1/integrations/google-calendar/events/event%20123",
+            json={"confirmed": True},
+        )
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "deleted", "id": "event 123"}
+    assert calls["method"] == "DELETE"
+    assert calls["url"].endswith("/events/event%20123")
 
 
 def test_calendar_event_creation_requires_explicit_confirmation():
@@ -138,7 +266,7 @@ def test_gmail_connect_requests_only_send_scope(monkeypatch):
     assert payload["nonce"] == response.cookies["hp_google_oauth_state"]
     assert "https://www.googleapis.com/auth/gmail.send" in query["scope"][0].split()
     assert "https://www.googleapis.com/auth/gmail.readonly" in query["scope"][0].split()
-    assert "https://www.googleapis.com/auth/gmail.compose" not in query["scope"][0].split()
+    assert "https://www.googleapis.com/auth/gmail.compose" in query["scope"][0].split()
 
 
 def test_gmail_send_requires_explicit_confirmation():
@@ -343,6 +471,86 @@ def test_gmail_inbox_returns_read_only_message_content(monkeypatch):
     assert calls[1][2]["params"] == {"format": "full"}
 
 
+def test_gmail_search_passes_gmail_query(monkeypatch):
+    class FakeResult:
+        def scalar_one_or_none(self):
+            return object()
+
+    class FakeDatabase:
+        async def execute(self, query):
+            return FakeResult()
+
+    async def override_database():
+        yield FakeDatabase()
+
+    calls = []
+
+    async def fake_refresh_token(credential, db, cipher):
+        return "access-token"
+
+    async def fake_google_request(method, url, token, **kwargs):
+        calls.append(kwargs)
+        if url.endswith("/messages"):
+            return httpx.Response(200, json={"messages": []})
+        raise AssertionError("No message read expected when search has no matches.")
+
+    from app.integrations import gmail
+
+    app.dependency_overrides[get_db] = override_database
+    monkeypatch.setattr(gmail, "_refresh_access_token", fake_refresh_token)
+    monkeypatch.setattr(gmail, "_google_request", fake_google_request)
+    monkeypatch.setattr(gmail, "_cipher", lambda: object())
+    try:
+        response = client.get("/api/v1/integrations/gmail/search?q=from%3Aexample%40.com")
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+
+    assert response.status_code == 200
+    assert calls[0]["params"] == {"maxResults": 5, "q": "from:example@.com"}
+
+
+def test_gmail_draft_creates_draft_without_sending(monkeypatch):
+    class FakeResult:
+        def scalar_one_or_none(self):
+            return object()
+
+    class FakeDatabase:
+        async def execute(self, query):
+            return FakeResult()
+
+    async def override_database():
+        yield FakeDatabase()
+
+    calls = {}
+
+    async def fake_refresh_token(credential, db, cipher):
+        return "access-token"
+
+    async def fake_google_request(method, url, token, **kwargs):
+        calls.update(method=method, url=url, kwargs=kwargs)
+        return httpx.Response(200, json={"id": "draft-123"})
+
+    from app.integrations import gmail
+
+    app.dependency_overrides[get_db] = override_database
+    monkeypatch.setattr(gmail, "_refresh_access_token", fake_refresh_token)
+    monkeypatch.setattr(gmail, "_google_request", fake_google_request)
+    monkeypatch.setattr(gmail, "_cipher", lambda: object())
+    try:
+        response = client.post(
+            "/api/v1/integrations/gmail/drafts",
+            json={"to_email": "person@example.com", "subject": "Hello", "body": "Draft only"},
+        )
+    finally:
+        app.dependency_overrides.pop(get_db, None)
+
+    assert response.status_code == 200
+    assert response.json()["status"] == "drafted"
+    assert calls["method"] == "POST"
+    assert calls["url"].endswith("/gmail/v1/users/me/drafts")
+    assert "message" in calls["kwargs"]["json"]
+
+
 def test_memory_can_be_deleted():
     created = client.post("/api/v1/memories", json={"content": "Temporary test memory"})
     assert created.status_code == 200
@@ -351,3 +559,59 @@ def test_memory_can_be_deleted():
     deleted = client.delete(f"/api/v1/memories/{memory_id}")
     assert deleted.status_code == 204
     assert client.delete(f"/api/v1/memories/{memory_id}").status_code == 404
+
+
+def test_desktop_power_actions_require_explicit_confirmation():
+    response = client.post("/api/v1/desktop/system/power/shutdown", json={})
+    assert response.status_code == 422
+    assert "confirmation" in response.json()["detail"].lower()
+
+
+def test_desktop_pair_requires_explicit_confirmation_and_shared_token(monkeypatch):
+    response = client.post("/api/v1/desktop/pair", json={"device_name": "HP"})
+    assert response.status_code == 422
+
+    monkeypatch.setattr(settings, "local_agent_token", "")
+    response = client.post(
+        "/api/v1/desktop/pair",
+        json={"device_name": "HP", "confirmed": True},
+    )
+    assert response.status_code == 503
+    assert "authentication" in response.json()["detail"].lower()
+
+
+def test_desktop_pair_uses_backend_token(monkeypatch):
+    calls = {}
+
+    async def fake_local_agent(method, path, **kwargs):
+        calls.update(method=method, path=path, **kwargs)
+        return {"status": "paired", "paired": True}
+
+    monkeypatch.setattr(settings, "local_agent_token", "configured-test-token")
+    monkeypatch.setattr("app.api.routes._local_agent", fake_local_agent)
+    response = client.post(
+        "/api/v1/desktop/pair",
+        json={"device_name": "HP", "confirmed": True},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["paired"] is True
+    assert calls["method"] == "POST"
+    assert calls["path"] == "/pair"
+    assert calls["json"] == {"device_name": "HP"}
+
+
+def test_desktop_move_requires_confirmation():
+    response = client.post(
+        "/api/v1/desktop/files/move",
+        json={"source": "C:\\Pictures\\a.jpg", "destination": "C:\\Pictures\\archive\\a.jpg"},
+    )
+    assert response.status_code == 422
+    assert "confirmation" in response.json()["detail"].lower()
+
+
+def test_chat_shutdown_requires_confirmation_instead_of_executing():
+    response = client.post("/api/v1/chat", json={"message": "shut down my laptop"})
+    assert response.status_code == 200
+    assert response.json()["status"] == "confirmation_required"
+    assert "explicit approval" in response.json()["message"]

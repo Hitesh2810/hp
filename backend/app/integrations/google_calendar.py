@@ -1,13 +1,13 @@
 import hmac
 import secrets
 from datetime import datetime, timedelta, timezone
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 from uuid import uuid4
 
 import httpx
 import jwt
 from cryptography.fernet import Fernet, InvalidToken
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Path as PathParameter, Request
 from fastapi.responses import RedirectResponse
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -16,7 +16,7 @@ from app.config import settings
 from app.database import get_db
 from app.models import GmailCredential, GoogleCalendarCredential
 from app.integrations.provider import IntegrationProvider, IntegrationStatus
-from app.schemas import CalendarEventCreate
+from app.schemas import CalendarEventCreate, CalendarEventDelete, CalendarEventUpdate
 
 router = APIRouter()
 GOOGLE_AUTHORIZE_URL = "https://accounts.google.com/o/oauth2/v2/auth"
@@ -318,10 +318,11 @@ async def create_google_calendar_event(
 
     event = {
         "summary": payload.summary,
-        "description": payload.description,
         "start": {"dateTime": payload.start_at.isoformat()},
         "end": {"dateTime": payload.end_at.isoformat()},
     }
+    if payload.description is not None:
+        event["description"] = payload.description
     if payload.add_google_meet:
         event["conferenceData"] = {
             "createRequest": {
@@ -352,6 +353,65 @@ async def create_google_calendar_event(
         "html_link": created.get("htmlLink"),
         "hangout_link": meet_link,
     }
+
+
+@router.patch("/integrations/google-calendar/events/{event_id}")
+async def update_google_calendar_event(
+    payload: CalendarEventUpdate,
+    request: Request,
+    event_id: str = PathParameter(min_length=1, max_length=255),
+    db: AsyncSession = Depends(get_db),
+):
+    _require_local_request(request)
+    credential = (
+        await db.execute(select(GoogleCalendarCredential).order_by(GoogleCalendarCredential.id).limit(1))
+    ).scalar_one_or_none()
+    if credential is None:
+        raise HTTPException(status_code=404, detail="Google Calendar is not connected.")
+    event = {
+        "summary": payload.summary,
+        "start": {"dateTime": payload.start_at.isoformat()},
+        "end": {"dateTime": payload.end_at.isoformat()},
+    }
+    if payload.description is not None:
+        event["description"] = payload.description
+    access_token = await _refresh_access_token(credential, db, _cipher())
+    response = await _google_request(
+        "PATCH",
+        f"{GOOGLE_API_BASE}/calendar/v3/calendars/primary/events/{quote(event_id, safe='')}",
+        access_token,
+        json=event,
+    )
+    updated = response.json()
+    return {
+        "id": updated["id"],
+        "summary": updated.get("summary", payload.summary),
+        "start": updated.get("start", {}).get("dateTime"),
+        "end": updated.get("end", {}).get("dateTime"),
+        "html_link": updated.get("htmlLink"),
+    }
+
+
+@router.delete("/integrations/google-calendar/events/{event_id}")
+async def delete_google_calendar_event(
+    payload: CalendarEventDelete,
+    request: Request,
+    event_id: str = PathParameter(min_length=1, max_length=255),
+    db: AsyncSession = Depends(get_db),
+):
+    _require_local_request(request)
+    credential = (
+        await db.execute(select(GoogleCalendarCredential).order_by(GoogleCalendarCredential.id).limit(1))
+    ).scalar_one_or_none()
+    if credential is None:
+        raise HTTPException(status_code=404, detail="Google Calendar is not connected.")
+    access_token = await _refresh_access_token(credential, db, _cipher())
+    await _google_request(
+        "DELETE",
+        f"{GOOGLE_API_BASE}/calendar/v3/calendars/primary/events/{quote(event_id, safe='')}",
+        access_token,
+    )
+    return {"status": "deleted", "id": event_id}
 
 
 @router.delete("/integrations/google-calendar")
